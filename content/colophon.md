@@ -28,19 +28,3 @@ It is deployed and hosted on Cloudflare Pages. The source code is [publicly avai
 I'm using Goat Counter to track the visits on the website. The following iframe allows to publicly see the stats. You can also visit this URL to see it: [stats.jrb.nz](https://stats.jrb.nz)
 
 <iframe src="https://jrbnz.goatcounter.com?hideui=1"></iframe>
-
-## Sustainability
-
-[WIP]
-
-- Lighthouser Report
-- Page weigth
-- Website carbon stats
-- Ecograder
-- Green web foundation stats
-
-## Accessibility
-
-[WIP]
-
-- Wave Report

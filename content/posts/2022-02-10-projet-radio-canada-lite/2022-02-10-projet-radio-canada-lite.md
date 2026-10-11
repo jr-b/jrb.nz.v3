@@ -8,6 +8,11 @@ tags: [projets, Radio-Canada Mini, web]
 > [!Important]
 >  Ce projet a reçu une [notice de retrait DMCA en juin 2024](https://github.com/github/dmca/blob/d6ec9201221fd1a73d938f333254c89a1b6e8aa0/2024/06/2024-06-05-radio-canada.md?plain=1#L23). Je savais que ce projet était voué à se terminer ainsi. Malgré tout, les échanges et les apprentissages que le projet a générés ont valu la peine! Tous les URLs vers le site pointent maintenant vers la page archivée dans la Wayback Machine.
 
+> [!Caution] Attention
+> Le projet a été copié et le domaine racheté par quelqu'un d'autre que moi (radiocanadamini.ca).
+> On y voit du vieux contenu de 2024. Le code a été modifié légèrement et on y a ajouté des liens sortants vers des sites louches.
+> Je précise que je ne possède plus le domaine et que je ne suis aucunement responsable du site actuel.
+
 
 > En 2021, j’ai découvert la version _lite_ de CBC.ca, disponible à la page [https://cbc.ca/lite](https://cbc.ca/lite). Je me suis lancé le défi de créer une version équivalente pour le contenu de Radio-Canada.ca.<br>
 > Le projet est resté en ligne de 2021 à juin 2024 à l'adresse: [https://radiocanadamini.ca](https://web.archive.org/web/20240601115720/https://radiocanadamini.ca/)<br>

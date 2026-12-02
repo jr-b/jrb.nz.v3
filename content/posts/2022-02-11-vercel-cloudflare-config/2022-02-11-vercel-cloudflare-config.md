@@ -1,4 +1,5 @@
 ---
+lang: fr
 title: Comment configurer Cloudflare avec Vercel
 tags: [dns, web]
 date: 2022-02-11

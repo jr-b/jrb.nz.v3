@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="{{ metadata.language }}">
-	{% include "../components/head.njk" %}
-	<body>
-		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+<html lang="{{ lang or metadata.language }}">
+{% include "components/head.njk" %}
+<body>
+	<a href="#main" class="skip-link">Skip to content</a>
 
-		<header>
-			<a href="/" class="home-link logo">
-				{% include "../components/logo.njk" %}
-				{% include "../components/nav.njk" %}
-		</header>
+	<header class="site-header">
+		<a href="/" class="logo" rel="home" aria-label="jrb.nz, home">{% include "components/logo.njk" %}</a>
+		{% include "components/nav.njk" %}
+	</header>
 
-		<main id="main">
-			{{ content | safe }}
-		</main>
+	<main id="main">
+		{{ content | safe }}
+	</main>
 
-		{% include "../components/footer.njk" %}
-
-	</body>
+	{% include "components/footer.njk" %}
+</body>
 </html>

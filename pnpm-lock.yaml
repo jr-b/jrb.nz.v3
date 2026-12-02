@@ -29,9 +29,6 @@ importers:
       markdown-it-github-alerts:
         specifier: ^1.0.1
         version: 1.0.1(markdown-it@14.3.0)
-      prismjs:
-        specifier: ^1.30.0
-        version: 1.30.0
 
 packages:
 

@@ -1,9 +1,8 @@
-/* Self-hosted fonts (previously loaded from Google Fonts).
-   font-display: optional means the browser only swaps in the webfont if it's
-   already available within its first render pass (e.g. cached); otherwise it
-   sticks with the fallback font for the rest of the page's life. This avoids
-   the layout shift you get with `swap`, where text visibly reflows once the
-   font arrives, especially on a first load / private browsing with no cache. */
+/* Self-hosted variable fonts, Latin + Latin Extended subsets.
+   font-display: optional means a webfont is only used if it is ready on the
+   first render (preloaded or cached), otherwise the fallback stays for that
+   page: no layout shift. Bricolage is preloaded in head.njk; Atkinson (dates,
+   tags only) is not, so it appears from the second page view on. */
 
 @font-face {
 	font-family: "Atkinson Hyperlegible Next";

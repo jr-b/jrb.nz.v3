@@ -1,4 +1,5 @@
 ---
+lang: fr
 title: "Projet: Radio-Canada Mini"
 description: Présentation du projet
 date: 2022-01-10

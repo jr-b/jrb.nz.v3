@@ -7,6 +7,7 @@ import MarkdownItFootnote from "markdown-it-footnote";
 import MarkdownItGitHubAlerts from "markdown-it-github-alerts";
 
 import pluginFilters from "./_config/filters.js";
+import headingAnchors from "./_config/heading-anchors.js";
 import metadata from "./_data/metadata.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
@@ -34,10 +35,6 @@ export default async function (eleventyConfig) {
 	eleventyConfig.addBundle("css", {
 		bundleHtmlContentFromSelector: "style",
 	});
-	eleventyConfig.addBundle("js", {
-		toFileDirectory: "dist",
-		bundleHtmlContentFromSelector: "script",
-	});
 
 	eleventyConfig.addPlugin(pluginSyntaxHighlight, {
 		// Scrollable code blocks must be reachable with the keyboard.
@@ -47,10 +44,11 @@ export default async function (eleventyConfig) {
 	eleventyConfig.addPlugin(HtmlBasePlugin);
 	eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
 
-	// Markdown: GitHub-style alerts (`> [!Note]`) and footnotes.
+	// Markdown: GitHub-style alerts (`> [!Note]`), footnotes, heading permalinks.
 	eleventyConfig.amendLibrary("md", (md) => md
 		.use(MarkdownItGitHubAlerts, { markers: "*" })
 		.use(MarkdownItFootnote)
+		.use(headingAnchors, { slugify: eleventyConfig.getFilter("slugify") })
 	);
 
 	eleventyConfig.addPlugin(feedPlugin, {
@@ -82,31 +80,22 @@ export default async function (eleventyConfig) {
 	});
 
 	// Headings for the opt-in table of contents (`toc: true`, see macros/content.njk).
-	// Runs on the page's own HTML, before IdAttributePlugin adds ids, so ids are
-	// computed the same way (slugify + -2, -3 suffixes on repeats).
-	eleventyConfig.addFilter("extractHeadings", function (content) {
-		if (!content) return [];
-		const slugify = eleventyConfig.getFilter("slugify");
-		const seen = {};
-		const headings = [];
-		for (const [, level, html] of content.matchAll(/<h([23])[^>]*>(.*?)<\/h\1>/gi)) {
-			const text = html
-				.replace(/<[^>]+>/g, "")
-				.replace(/&amp;/g, "&")
-				.replace(/&lt;/g, "<")
-				.replace(/&gt;/g, ">")
-				.replace(/&quot;/g, '"')
-				.replace(/&#0?39;/g, "'")
-				.trim();
-			let id = slugify(text);
-			id = seen[id] ? `${id}-${++seen[id]}` : ((seen[id] = 1), id);
-			headings.push({ level: Number(level), id, text });
-		}
-		return headings;
-	});
+	// Markdown headings already carry their ids (see _config/heading-anchors.js).
+	eleventyConfig.addFilter("extractHeadings", (content) =>
+		[...(content || "").matchAll(/<h([23]) id="([^"]+)"[^>]*>(.*?)<\/h\1>/gi)].map(
+			([, level, id, html]) => ({ level: Number(level), id, text: html.replace(/<[^>]+>/g, "") })
+		)
+	);
 
 	eleventyConfig.addPlugin(pluginFilters);
 	eleventyConfig.addPlugin(IdAttributePlugin);
+
+	// Feed readers don't load our CSS: drop the "#" heading permalinks from the feed.
+	eleventyConfig.addTransform("feed-no-anchors", (content, outputPath) =>
+		outputPath?.endsWith("/feed/feed.xml")
+			? content.replace(/&lt;a class=&quot;heading-anchor&quot;.*?&lt;\/a&gt;/g, "")
+			: content
+	);
 
 	eleventyConfig.addShortcode("currentBuildDate", () => new Date().toISOString());
 

@@ -22,8 +22,5 @@
     {#- Render the CSS bundle using inlined CSS (for the fastest site performance in production) #}
     <style>{% getBundle "css" %}</style>
 
-    {#- Add the heading-anchors web component to the JavaScript bundle #}
-    <script type="module">{% include "node_modules/@zachleat/heading-anchors/heading-anchors.js" %}</script>
-
     <script data-goatcounter="https://stats.jrb.nz/count" async src="//gc.zgo.at/count.js"></script>
 </head>

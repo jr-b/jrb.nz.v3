@@ -11,14 +11,10 @@
 		</header>
 
 		<main id="main">
-			<heading-anchors>
-				{{ content | safe }}
-			</heading-anchors>
+			{{ content | safe }}
 		</main>
 
 		{% include "../components/footer.njk" %}
-
-		<script type="module" src="{% getBundleFileUrl "js" %}"></script>
 
 	</body>
 </html>

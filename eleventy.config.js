@@ -8,6 +8,7 @@ import MarkdownItGitHubAlerts from "markdown-it-github-alerts";
 
 import pluginFilters from "./_config/filters.js";
 import headingAnchors from "./_config/heading-anchors.js";
+import pluginMermaid from "./_config/mermaid.js";
 import metadata from "./_data/metadata.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
@@ -99,6 +100,7 @@ export default async function (eleventyConfig) {
 		)
 	);
 
+	eleventyConfig.addPlugin(pluginMermaid);
 	eleventyConfig.addPlugin(pluginFilters);
 	eleventyConfig.addPlugin(IdAttributePlugin);
 

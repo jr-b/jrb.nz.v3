@@ -224,6 +224,20 @@ pre > code {
 	font-size: inherit;
 }
 
+/* Mermaid diagrams, see _config/mermaid.js. The source shows until the SVG
+   replaces it (or for good, without JS). */
+pre.mermaid[data-processed] {
+	padding: 0;
+	font-family: var(--font-body);
+	text-align: center;
+	white-space: normal;
+	background: none;
+}
+pre.mermaid svg {
+	max-width: 100%;
+	height: auto;
+}
+
 /* ==========================================================================
    Layout
    ========================================================================== */

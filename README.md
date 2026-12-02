@@ -1,4 +1,4 @@
-Personal website, built with [Eleventy](https://www.11ty.dev/). Plain HTML and CSS: no client-side JavaScript apart from GoatCounter analytics.
+Personal website, built with [Eleventy](https://www.11ty.dev/). Plain HTML and CSS: no client-side JavaScript apart from GoatCounter analytics, and Mermaid on pages that contain a diagram.
 
 ## Commands
 
@@ -26,6 +26,8 @@ Callouts use GitHub syntax:
 > [!Note] Optional title
 > Body text. Types: Note, Tip, Important, Warning, Caution.
 ```
+
+Mermaid diagrams: use a ` ```mermaid ` code block. The page loads Mermaid (from jsDelivr) only when it contains a diagram; without JS, the diagram source shows as text. Add `accTitle:` and `accDescr:` lines inside a diagram to describe it for screen readers.
 
 Wrap code that contains `{{ }}` or `{% %}` in `{% raw %}…{% endraw %}`, otherwise Nunjucks will evaluate it.
 

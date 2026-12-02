@@ -34,6 +34,14 @@ export default async function (eleventyConfig) {
 	// Every <style> on a page is collected into one inline bundle (see head.njk).
 	eleventyConfig.addBundle("css", {
 		bundleHtmlContentFromSelector: "style",
+		// Light minification: drop comments and collapse whitespace.
+		transforms: [
+			(css) => css
+				.replace(/\/\*[\s\S]*?\*\//g, "")
+				.replace(/\s+/g, " ")
+				.replace(/\s*([{};])\s*/g, "$1")
+				.trim(),
+		],
 	});
 
 	eleventyConfig.addPlugin(pluginSyntaxHighlight, {

@@ -1,17 +1,9 @@
-import { z } from "zod";
-import { fromZodError } from 'zod-validation-error';
-
-// Draft content, validate `draft` front matter
-export default function() {
-	return function(data) {
-		// Note that drafts may be skipped in a preprocessor (see eleventy.config.js)
-		// when doing a standard build (not --serve or --watch)
-		let result = z.object({
-			draft: z.boolean().or(z.undefined()),
-		}).safeParse(data);
-
-		if(result.error) {
-			throw fromZodError(result.error);
+// Validate front matter on every template. `draft` must be a boolean when set
+// (drafts are skipped from production builds, see eleventy.config.js).
+export default function () {
+	return function (data) {
+		if (data.draft !== undefined && typeof data.draft !== "boolean") {
+			throw new Error(`\`draft\` must be true or false, got ${JSON.stringify(data.draft)}`);
 		}
-	}
+	};
 }

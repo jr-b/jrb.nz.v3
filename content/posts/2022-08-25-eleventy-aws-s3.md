@@ -150,7 +150,7 @@ This way, the AWS credentials won't be exposed in your GitHub Actions file, neit
 
 In your GitHub repo, go into the **Actions** tab. Click **New Workflow** and add the following:
 
-```yaml
+```yaml{% raw %}
 name: Build and Deploy to S3
 on: [push]
 jobs:
@@ -188,7 +188,7 @@ jobs:
 
       - name: Invalidate CloudFront cache for all paths
         run: |
-          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_ID }} --paths "/*"
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_ID }} --paths "/*"{% endraw %}
 
 ```
 

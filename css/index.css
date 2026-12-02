@@ -353,13 +353,17 @@ main > :first-child,
 
 /* Heading permalinks, see _config/heading-anchors.js */
 .heading {
-	display: flex;
-	align-items: baseline;
-	gap: 0.4em;
 	margin-block: 2em 0.5em;
+	line-height: 1.2;
+	text-wrap: balance;
 }
+/* Inline so the "#" follows the last word when the heading wraps. */
 .heading > :is(h2, h3, h4) {
+	display: inline;
 	margin: 0;
+}
+.heading-anchor {
+	margin-inline-start: 0.3em;
 }
 .heading-anchor[href],
 .heading-anchor[href]:visited {

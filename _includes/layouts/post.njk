@@ -21,7 +21,7 @@ layout: layouts/base.njk
 		{%- endif %}
 	</p>
 
-	{% include "components/old-warning.njk" %}
+	{% if "posts" in tags %}{% include "components/old-warning.njk" %}{% endif %}
 
 	{% if toc %}{{ macros.toc(content) }}{% endif %}
 

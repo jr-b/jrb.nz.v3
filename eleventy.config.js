@@ -65,15 +65,19 @@ export default async function (eleventyConfig) {
 		},
 	});
 
-	// Images in content become <picture> with AVIF + original format.
+	// Images in content become a <picture>: AVIF, plus the original format as
+	// the fallback every browser understands. Two widths cover the ~600px text
+	// column at 1x and 2x; sources narrower than that are never upscaled.
 	// https://www.11ty.dev/docs/plugins/image/#eleventy-transform
 	eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
-		formats: ["avif", "webp", "auto"],
+		formats: ["avif", "auto"],
+		widths: [640, 1280],
 		failOnError: false,
 		htmlOptions: {
 			imgAttributes: {
 				loading: "lazy",
 				decoding: "async",
+				sizes: "(min-width: 40em) 600px, calc(100vw - 2rem)",
 			},
 		},
 		sharpOptions: { animated: true },

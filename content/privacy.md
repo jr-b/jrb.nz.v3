@@ -34,7 +34,7 @@ If you block the script, nothing is counted, and the site works the same.
 
 The "email me" links go to a [Letterbird](https://letterbird.co/) form, which forwards your message to my inbox. Letterbird handles what you send under [its own privacy policy](https://letterbird.co/privacy). I only use your message and address to reply.
 
-You can also write to `hello at jrb.nz`.
+You can also write to `hello at this domain`.
 
 ## Your data
 

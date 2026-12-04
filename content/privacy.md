@@ -9,7 +9,6 @@ description: "What data this site collects, who else sees it, and how to reach m
 Short version: no cookies, no ads, no tracking across sites. I count visits with a privacy-friendly tool, and the numbers are public.
 
 _Last updated: 2 December 2026._
-{# TODO: review every section before publishing; adjust if anything changes in hosting or analytics #}
 
 ## What I collect
 

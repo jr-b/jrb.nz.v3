@@ -9,7 +9,6 @@ A directory of Québec's public beaches, with the latest water quality rating fo
 
 - **Site**: [plagesquebec.com](https://plagesquebec.com/)
 - **Status**: online, but the data is frozen (see below)
-{# TODO: source code link, if public #}
 
 ## Why
 
@@ -27,9 +26,7 @@ PlagesQc doesn't produce any data of its own. It only makes the government's dat
 ## How it's built
 
 A [Next.js](https://nextjs.org/) site hosted on Vercel, behind Cloudflare. During the summer season, ratings were refreshed automatically several times a day from the program's published results.
-{# TODO: details on how the data is fetched/parsed, stack choices, anything learned #}
 
 ## Status
 
 The Ministère de l'Environnement ended the Environnement-Plage program, so the ratings on the site are no longer updated. A banner on the site says so.
-{# TODO: plans for the site now that the source is gone? #}

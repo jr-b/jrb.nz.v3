@@ -9,7 +9,8 @@ A small printed zine of the French translation of the [Xenofeminism manifesto](h
 
 - **Source**: [github.com/jr-b/xenofeminism-manifesto-fr](https://github.com/jr-b/xenofeminism-manifesto-fr)
 - **Status**: printed
-{# TODO: add a photo of the printed zine #}
+
+![https://github.com/jr-b/xenofeminism-manifesto-fr/raw/main/assets/myimage.gif](https://github.com/jr-b/xenofeminism-manifesto-fr/raw/main/assets/myimage.gif)
 
 ## Goals
 
@@ -21,7 +22,7 @@ A small printed zine of the French translation of the [Xenofeminism manifesto](h
 
 ## Typeface
 
-The text is set in [Adelphe](https://gitlab.com/Eugenie-B/adelphe) Fructidor, a book typeface by Eugénie Bidaut designed for inclusive writing in long-form text. The Fructidor version uses an alternate form of "e" and ligatures, instead of the midpoint, to write inclusive endings without breaking the texture of the text.
+The text is set in [Adelphe](https://gitlab.com/bye-bye-binary/adelphe) Fructidor, a book typeface by Eugénie Bidaut designed for inclusive writing in long-form text. The Fructidor version uses an alternate form of "e" and ligatures, instead of the midpoint, to write inclusive endings without breaking the texture of the text.
 
 ## From Markdown to paper
 

@@ -9,12 +9,10 @@ A curated directory of window managers, status bars, scripting tools and utiliti
 
 - **Site**: [macoswm.com](https://macoswm.com/)
 - **Status**: online, updated regularly
-{# TODO: source code link, if public #}
 
 ## Why
 
-macOS has no tiling window manager built in, and the third-party options are scattered across GitHub, Reddit threads and app stores. Comparing them meant opening a dozen tabs. I wanted one list that answers the questions I actually had: does it tile or snap? Can I script it? Is it free? Is it open source?
-{# TODO: adjust to your own reasons / the tool you use #}
+macOS has no tiling window manager built in, and the third-party options are scattered across GitHub, Reddit threads and app stores. I wanted one list that answers the questions I actually had: does it tile or snap? Can I script it? Is it free? Is it open source?
 
 ## What it does
 
@@ -26,6 +24,3 @@ macOS has no tiling window manager built in, and the third-party options are sca
 ## How it's built
 
 A [Next.js](https://nextjs.org/) site hosted on Vercel, behind Cloudflare.
-{# TODO: where the data lives (JSON, CMS, database?), how submissions are reviewed, how "recently updated" is tracked #}
-
-{# TODO: a "What's next" section? e.g. roadmap, e.g. comparison pages, screenshots per tool, an RSS feed of new tools #}

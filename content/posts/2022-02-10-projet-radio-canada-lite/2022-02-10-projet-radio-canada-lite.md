@@ -1,4 +1,5 @@
 ---
+lang: fr
 title: "Projet: Radio-Canada Mini"
 description: Présentation du projet
 date: 2022-01-10
@@ -117,7 +118,7 @@ Environ 1 mois après avoir fait le transfert du domaine chez Cloudflare, voyons
 
 Entre début janvier et début février, Cloudflare rapporte 1630 visites uniques. Quotidiennement, il y a eu au moins 71 visites sur le site, et au plus 180.
 
-![statistiques-rc-lite](./stats-rc-lite-8fev.png)
+![Statistiques Cloudflare sur 30 jours jusqu'au 8 février : 1,63k visiteurs uniques, entre 71 et 180 par jour.](./stats-rc-lite-8fev.png)
 
 Il faut signaler que je n'ai pas vraiment fait de publicité pour le site. J'ai ajouté le projet sur https://250kb.club, https://512kb.club et https://1mb.club, qui sont des listes de sites web légers.
 
@@ -138,10 +139,10 @@ Un [internaute](https://hugo.soucy.cc) m'a aussi contacté (via une `issue` sur 
 En date du 16 juin 2023, le site reçoit en moyenne 600 visiteurs uniques par jour. Sur un mois, c'est environ 7000 visiteurs uniques, et environ 100 000 requêtes faites sur le nom de domaine.
 
 _Requêtes reçues par Cloudflare dans les 30 derniers jours._
-![statistiques-rc-lite](./rad-can-mini-16-juin2023-requests.png)
+![Statistiques Cloudflare sur 30 jours jusqu'au 16 juin 2023 : 101,67k requêtes, dont 5,61k en cache et 96,06k hors cache.](./rad-can-mini-16-juin2023-requests.png)
 
 _Visiteurs uniques rapportés par Cloudflare dans les 30 derniers jours._
-![statistiques-rc-lite](./rad-can-mini-uniq-16juin2023.png)
+![Statistiques Cloudflare sur 30 jours jusqu'au 16 juin 2023 : 7,22k visiteurs uniques, entre 571 et 1,11k par jour.](./rad-can-mini-uniq-16juin2023.png)
 
 ## Mise à jour : juin 2024
 

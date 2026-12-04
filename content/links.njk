@@ -7,7 +7,11 @@ const title = "Links";
 ---
 <h1>Links</h1>
 
-<p>From elsewhere on the web.</p>
+<p>Things from elsewhere on the web that I found worth keeping: articles, tools, small websites. Each one comes with a line on why.</p>
 
 {% set noteslist = collections.links %}
+{% if noteslist.length %}
 {% include "noteslist.njk" %}
+{% else %}
+<p>Nothing here yet. Follow the <a href="/feed/feed.xml">feed</a> to see new posts.</p>
+{% endif %}

@@ -1,414 +1,433 @@
-/* Defaults */
+/* ==========================================================================
+   Tokens. Light is the default; dark follows the OS setting.
+   All text pairs meet WCAG AA (4.5:1) on --bg and --surface.
+   ========================================================================== */
 :root {
-	--font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif;
-	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
-}
+	color-scheme: light dark;
 
-/* Theme colors */
-:root {
-	--color-gray-20: #e0e0e0;
-	--color-gray-50: #C0C0C0;
-	--color-gray-90: #333;
+	--font-body: "Bricolage Grotesque", system-ui, sans-serif;
+	--font-meta: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-	--background-color: #edeff9;
-
-	--text-color: var(--color-gray-90);
-	--text-color-link: #082840;
-	--text-color-link-active: #5f2b48;
-	--text-color-link-visited: #17050F;
-
-	--syntax-tab-size: 2;
+	--bg: #edeff9;
+	--surface: #e1e4f1;      /* code blocks, inline code */
+	--fg: #2b2e3a;
+	--fg-muted: #565b70;     /* dates, captions, secondary text */
+	--border: #b9bed3;       /* the dashed rules */
+	--link: #0b4f9c;
+	--link-visited: #6b3a96;
+	--link-hover: #8a2a5c;
+	--selection: #c9d6f2;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-gray-20: #e0e0e0;
-		--color-gray-50: #C0C0C0;
-		--color-gray-90: #dad8d8;
-
-		/* --text-color is assigned to --color-gray-_ above */
-		--text-color-link: #1493fb;
-		--text-color-link-active: #6969f7;
-		--text-color-link-visited: #a6a6f8;
-
-		--background-color: #15202b;
+		--bg: #15202b;
+		--surface: #1d2a37;
+		--fg: #d9dde3;
+		--fg-muted: #9ba6b2;
+		--border: #3e4d5e;
+		--link: #4fa9ff;
+		--link-visited: #b3a9ff;
+		--link-hover: #ff9ccf;
+		--selection: #24476e;
 	}
 }
 
-
-/* Global stylesheet */
-* {
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
 	box-sizing: border-box;
 }
 
-@view-transition {
-	navigation: auto;
-}
-
-html,
-body {
-	padding: 0;
-	margin: 0 auto;
-	font-family: var(--font-family);
-	color: var(--text-color);
-	background-color: var(--background-color);
-	font-optical-sizing: auto;
-	font-style: normal;
-	font-variation-settings:"wdth" 100;
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
 }
 
 html {
-	overflow-y: scroll;
+	scrollbar-gutter: stable;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
+
 body {
-	max-width: 40em;
+	/* ~75 characters per line */
+	max-width: 37em;
+	margin: 0 auto;
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--fg);
+	background: var(--bg);
+	accent-color: var(--link);
+	/* Long URLs used as link text must not push the page sideways. */
+	overflow-wrap: break-word;
 }
 
-/* https://www.a11yproject.com/posts/how-to-hide-content/ */
-.visually-hidden:not(:focus):not(:active) {
-	clip: rect(0 0 0 0);
-	clip-path: inset(50%);
-	height: 1px;
-	overflow: hidden;
-	position: absolute;
-	white-space: nowrap;
-	width: 1px;
+::selection {
+	background: var(--selection);
 }
 
-/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
-img{
-  max-width: 100%;
+h1,
+h2,
+h3,
+h4 {
+	line-height: 1.2;
+	text-wrap: balance;
 }
-img[width][height] {
-  height: auto;
-}
-img[src$=".svg"] {
-  width: 100%;
-  height: auto;
-  max-width: none;
-}
-video,
-iframe {
-	width: 100%;
-	height: auto;
-}
-iframe {
-	aspect-ratio: 16/9;
+h2,
+h3,
+h4 {
+	margin-block: 2em 0.5em;
 }
 
-p:last-child {
-	margin-bottom: 0;
-}
-p {
-	line-height: 1.5;
-}
-
+p,
 li {
-	line-height: 1.5;
+	text-wrap: pretty;
 }
 
 a[href] {
-	color: var(--text-color-link);
+	color: var(--link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
 }
 a[href]:visited {
-	color: var(--text-color-link-visited);
+	color: var(--link-visited);
 }
 a[href]:hover,
 a[href]:active {
-	color: var(--text-color-link-active);
+	color: var(--link-hover);
+	text-decoration-thickness: 2px;
 }
 
-main,
-footer {
-	padding: 1rem;
-}
-main :first-child {
-	margin-top: 0;
-}
-
-header {
-	border-bottom: 1px dashed var(--color-gray-20);
-}
-
-#skip-link {
-	text-decoration: none;
-	background: var(--background-color);
-	color: var(--text-color);
-	padding: 0.5rem 1rem;
-	border: 1px solid var(--color-gray-90);
-	border-radius: 2px;
-}
-
-/* Prevent visually-hidden skip link fom pushing content around when focused */
-#skip-link.visually-hidden:focus {
-	position: absolute;
-	top: 1rem;
-	left: 1rem;
-	/* Ensure it is positioned on top of everything else when it is shown */
-	z-index: 999;
-}
-
-.links-nextprev {
-	display: flex;
-	justify-content: space-between;
-	gap: .5em 1em;
-	list-style: "";
-	border-top: 1px dashed var(--color-gray-20);
-	padding: 1em 0;
-}
-.links-nextprev > * {
-	flex-grow: 1;
-}
-.links-nextprev-next {
-	text-align: right;
-}
-
-table {
-	margin: 1em 0;
-}
-table td,
-table th {
-	padding-right: 1em;
-}
-
-pre,
-code {
-	font-family: var(--font-family-monospace);
-}
-pre:not([class*="language-"]) {
-	margin: .5em 0;
-	line-height: 1.375; /* 22px /16 */
-	-moz-tab-size: var(--syntax-tab-size);
-	-o-tab-size: var(--syntax-tab-size);
-	tab-size: var(--syntax-tab-size);
-	-webkit-hyphens: none;
-	-ms-hyphens: none;
-	hyphens: none;
-	direction: ltr;
-	text-align: left;
-	white-space: pre;
-	word-spacing: normal;
-	word-break: normal;
-	overflow-x: auto;
-	font-size: 0.8em;
-}
-code {
-	word-break: break-all;
-}
-
-/* Header */
-header {
-	display: flex;
-	gap: 1em;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	align-items: center;
-	padding: 1em;
-}
-.home-link {
-	flex-grow: 1;
-	font-size: 1em; /* 16px /16 */
-	font-weight: 700;
-}
-.home-link:link:not(:hover) {
-	text-decoration: none;
-}
-
-/* Nav */
-.nav {
-	display: flex;
-	flex-wrap: wrap;
-	gap: .5em 1em;
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-.nav-item {
+/* Outbound links get a small arrow. */
+a[href^="http"]:not([href*="jrb.nz"])::after {
+	content: "↗";
 	display: inline-block;
-}
-.nav-item a[href]:not(:hover) {
-	text-decoration: none;
-}
-.nav a[href][aria-current="page"] {
-	text-decoration: underline;
-}
-
-/* Posts list */
-.postlist {
-	counter-reset: start-from var(--postlist-index);
-	list-style: none;
-	padding: 0;
-}
-.postlist-item {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	counter-increment: start-from -1;
-	margin-bottom: 1em;
-}
-.postlist-item:before {
-
-}
-.postlist-date,
-.postlist-item:before {
-	font-size: 0.8125em; /* 13px /16 */
-	color: var(--color-gray-90);
-}
-.postlist-date {
-	word-spacing: -0.5px;
-}
-.postlist-link {
-	font-size: 1.1875em; /* 19px /16 */
-	font-weight: 700;
-	flex-basis: calc(100% - 1.5rem);
-	text-underline-position: from-font;
-	text-underline-offset: 0;
-	text-decoration-thickness: 1px;
-}
-.postlist-item-active .postlist-link {
-	font-weight: bold;
-}
-
-/* Tags */
-.post-tag {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	text-transform: capitalize;
-	font-style: italic;
-}
-.postlist-item > .post-tag {
-	align-self: center;
-}
-
-/* Tags list */
-.post-metadata {
-	display: inline-flex;
-	flex-wrap: wrap;
-	gap: .5em;
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-.post-metadata time {
-	margin-right: 1em;
-}
-time, .post-tag {
-	font-family: "Atkinson Hyperlegible Next", sans-serif;
-}
-
-/* Custom rules */
-
-.logo pre {
-	margin: 0;
-	padding: 0;
-	background: none;
-	font-size: 10px;
-	line-height: 1;
-	text-decoration: none;
-	overflow: hidden;
-}
-
-.logo:hover {
+	margin-inline-start: 0.1em;
+	font-size: 0.7em;
+	opacity: 0.6;
 	text-decoration: none;
 }
 
-code:not(table code):not(pre code) {
-	border-radius: .3rem;
-	border: 1px solid;
-	border-top-color: currentcolor;
-	border-right-color: currentcolor;
-	border-bottom-color: currentcolor;
-	border-left-color: currentcolor;
-	padding: 0px 5px;
-	margin: 0px 1px;
-	border-color: #575653;
-	font-size: .95rem;
-}
-
-blockquote {
-	border-left: .25em solid #888;
-	padding: 1em 1em;
-	font-size: .95em;
-	background-color: color-mix(in srgb, currentColor 20%, transparent);
+:focus-visible {
+	outline: 2px solid var(--link);
+	outline-offset: 2px;
 }
 
 hr {
 	border: 0;
-    border-bottom-width: 0px;
-    border-bottom-style: none;
-    border-bottom-color: currentcolor;
-	height: 0;
-	border-bottom: 1px dashed var(--color-gray-20);
+	border-top: 1px dashed var(--border);
+	margin-block: 2em;
 }
 
-footer {
-	margin-top: 1em;
-	border-top: 1px dashed var(--color-gray-20);
-	font-size: smaller;
+/* Fluid media, https://www.zachleat.com/web/fluid-images/ */
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+img[src$=".svg"] {
+	width: 100%;
+	max-width: none;
+}
+iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: 1px solid var(--border);
 }
 
-footer > p {
-	line-height: .7;
-}
-
-a:not(
-	[href^="#"],
-	[href^="/"],
-	[href*="localhost"],
-	[href*="jrb.nz"]
-)::after {
-	content: "↗";
-	font-size: xx-small;
-	display: inline-block;
-  	margin: 0 1px 0 1px;
-	opacity: .6;
-}
-
-/* https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details */
-details {
-  border: 1px solid #aaaaaa;
-  border-radius: 4px;
-  padding: 0 0.5em 0;
-}
-
-summary {
-  font-weight: bold;
-  margin: -0.5em -0.5em 0;
-  padding: 0.5em;
-}
-
-details[open] {
-  padding: 0 0.5em 0;
-}
-
-details[open] summary {
-  border-bottom: 1px solid #aaaaaa;
-  margin-bottom: 0.5em;
-}
-
-.project-description {
-	flex-basis: 100%;
-	margin-top: 0px;
-}
-
-/* Table of contents, see macros/content.njk `toc` macro */
-.toc {
-	border: 1px solid var(--color-gray-20);
-	border-radius: 4px;
-	padding: .5em 1em;
+blockquote {
 	margin: 1.5em 0;
+	padding-inline-start: 1em;
+	border-inline-start: 1px solid var(--border);
+	color: var(--fg-muted);
+}
+blockquote > :first-child {
+	margin-top: 0;
+}
+blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+table {
+	border-collapse: collapse;
+	margin-block: 1.5em;
+	font-variant-numeric: tabular-nums;
+}
+th,
+td {
+	padding: 0.25em 1em 0.25em 0;
+	border-bottom: 1px dashed var(--border);
+	text-align: start;
+}
+
+details {
+	margin-block: 1em;
+	padding: 0.5em 0.75em;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+}
+summary {
+	font-weight: 600;
+	cursor: pointer;
+}
+details[open] summary {
+	margin-bottom: 0.5em;
+}
+
+/* Footnotes (markdown-it-footnote) */
+.footnotes {
+	font-size: 0.9em;
+	color: var(--fg-muted);
+}
+.footnotes-sep {
+	margin-block: 3em 1em;
+}
+
+/* ==========================================================================
+   Code. Syntax colours live in code.css (posts only).
+   ========================================================================== */
+code,
+kbd,
+pre {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+}
+
+:not(pre) > code {
+	padding: 0.1em 0.35em;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--surface);
+	/* Long paths and hashes may break, ordinary words do not. */
+	overflow-wrap: anywhere;
+}
+
+pre {
+	margin-block: 1.25em;
+	padding: 1em 1.25em;
+	overflow-x: auto;
+	line-height: 1.5;
+	tab-size: 2;
+	white-space: pre;
+	color: var(--fg);
+	background: var(--surface);
+	border-radius: 6px;
+}
+pre > code {
+	font-size: inherit;
+}
+
+/* Mermaid diagrams, see _config/mermaid.js. The source shows until the SVG
+   replaces it (or for good, without JS). */
+pre.mermaid[data-processed] {
+	padding: 0;
+	font-family: var(--font-body);
+	text-align: center;
+	white-space: normal;
+	background: none;
+}
+pre.mermaid svg {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.skip-link {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	z-index: 1;
+	padding: 0.5rem 1rem;
+	color: var(--fg);
+	background: var(--bg);
+	border: 1px solid var(--fg);
+	transform: translateY(-200%);
+}
+.skip-link:focus {
+	transform: none;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.site-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75em 1.5em;
+	padding: 1em;
+	border-bottom: 1px dashed var(--border);
+}
+
+.logo[href],
+.logo[href]:visited {
+	color: var(--link);
+	text-decoration: none;
+}
+.logo[href]:hover {
+	color: var(--link-hover);
+}
+.logo pre {
+	margin: 0;
+	padding: 0;
+	/* Fonts known to ship the block/shade glyphs (░ █ ▀ ▄); SF Mono doesn't. */
+	font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	font-size: 10px;
+	line-height: 1;
+	background: none;
+	overflow: hidden;
+}
+
+.nav,
+.inline-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.nav a[href],
+.nav a[href]:visited {
+	color: var(--link);
+	text-decoration: none;
+}
+.nav a[href]:hover,
+.nav a[aria-current="page"] {
+	text-decoration: underline;
+}
+
+main {
+	padding: 1em;
+}
+main > :first-child,
+.h-entry > :first-child {
+	margin-top: 0;
+}
+
+.site-footer {
+	margin-top: 2em;
+	padding: 1em;
+	border-top: 1px dashed var(--border);
+	font-size: 0.875em;
+	color: var(--fg-muted);
+}
+.site-footer p {
+	margin: 0.75em 0 0;
+}
+
+/* ==========================================================================
+   Posts
+   ========================================================================== */
+.post-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1.5em;
+	margin-block: -0.25em 1.5em;
+}
+.post-meta,
+.postlist-date {
+	font-family: var(--font-meta);
+	font-size: 0.875em;
+	color: var(--fg-muted);
+}
+.post-tags {
+	font-style: italic;
+}
+
+/* Heading permalinks, see _config/heading-anchors.js */
+.heading {
+	margin-block: 2em 0.5em;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+/* Inline so the "#" follows the last word when the heading wraps. */
+.heading > :is(h2, h3, h4) {
+	display: inline;
+	margin: 0;
+}
+.heading-anchor {
+	margin-inline-start: 0.3em;
+}
+.heading-anchor[href],
+.heading-anchor[href]:visited {
+	color: var(--fg-muted);
+	text-decoration: none;
+	opacity: 0.5;
+}
+.heading:hover .heading-anchor,
+.heading-anchor:focus-visible {
+	opacity: 1;
+}
+
+.links-nextprev ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1em 2em;
+	margin: 2em 0 0;
+	padding: 1em 0 0;
+	list-style: none;
+	border-top: 1px dashed var(--border);
+	color: var(--fg-muted);
+	font-size: 0.875em;
+}
+.links-nextprev a {
+	font-size: 1rem;
+}
+.links-nextprev-next {
+	margin-inline-start: auto;
+	text-align: end;
+}
+
+/* Lists of posts, projects and links */
+.postlist {
+	padding: 0;
+	list-style: none;
+}
+.postlist > li {
+	margin-block: 0 1.25em;
+}
+.postlist-link {
+	display: block;
+	font-size: 1.1875em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.postlist-desc {
+	margin: 0.25em 0 0;
+}
+
+/* Table of contents, see macros/content.njk */
+.toc {
+	margin-block: 1.5em;
+	padding: 0.5em 1em;
+	border: 1px dashed var(--border);
+	border-radius: 4px;
 }
 .toc-title {
-	font-weight: bold;
-	margin: 0 0 .5em;
+	margin: 0 0 0.25em;
+	font-weight: 600;
 }
 .toc ul {
 	margin: 0;
-	padding-left: 1.25em;
-}
-.toc-item {
-	margin: .25em 0;
+	padding-inline-start: 1.25em;
 }
 .toc-level-3 {
 	margin-inline-start: 1em;

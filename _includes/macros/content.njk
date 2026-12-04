@@ -5,7 +5,7 @@
 	<p class="toc-title">Contents</p>
 	<ul>
 		{%- for heading in headings %}
-		<li class="toc-item toc-level-{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+		<li class="toc-item toc-level-{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.text | safe }}</a></li>
 		{%- endfor %}
 	</ul>
 </nav>

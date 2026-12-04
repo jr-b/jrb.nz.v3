@@ -1,11 +1,17 @@
 ---
-layout: /layouts/base.njk
+layout: layouts/base.njk
 ---
 <article class="h-entry">
-  <div class="e-content p-name">
-	<h1><a class="u-url" href="{{ page.url }}">{{ title }}</a></h1>
-	{{ description }}
-	{% if cover %}<img src="{{ cover }}" alt="{{ cover_alt }}">{% endif %}
-	{{ content | safe }}
-  </div>
+	<h1 class="p-name"><a class="u-bookmark-of" href="{{ externalLink }}">{{ title }}</a></h1>
+	<data class="u-url" value="{{ page.url | htmlBaseUrl(metadata.url) }}"></data>
+	<p class="post-meta"><time class="dt-published" datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time></p>
+	{%- if linkDescription %}
+	<p class="p-summary">{{ linkDescription | safe }}</p>
+	{%- endif %}
+	{%- if cover %}
+	<img src="{{ cover }}" alt="{{ cover_alt }}">
+	{%- endif %}
+	<div class="e-content">
+		{{ content | safe }}
+	</div>
 </article>

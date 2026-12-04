@@ -10,7 +10,7 @@ date: 2021-07-29
 > All the code snippets are initially from Scotty Parlor. Check out his blog and [Youtube Channel](https://www.youtube.com/channel/UCIx6h8L9gYlOmy0l8Ux-x7Q/featured) for more great content!
 
 Here's what we'll be building (image is from [Scotty's blog post](https://www.scottyfullstack.com/blog/devops-01-aws-terraform-ansible-jenkins-and-docker/))
-![image](./architecture.avif)
+![Architecture diagram: from our computer, Terraform builds and Ansible configures a Jenkins server and a web server on AWS. Jenkins connects over SSH to run the Python app in a Docker container on the web server, which answers HTTP requests from our computer.](./architecture.avif)
 
 ---
 
@@ -420,7 +420,7 @@ Save your project, and build it with `Build Now`.
 
 Reach for the Console output to read the logs and confirm everything went well. If that's the case, you should have a working web app at `docker-host-ip:8000`. You should also be able to reach `/page2`.
 
-![image2](./hello-world-devops1.png)
+![Safari window open on the EC2 public IP at port 8000, showing the text "Hello, World!"](./hello-world-devops1.png)
 
 All done! 🎉 This is a great way to experiment with Terraform and Ansible. You can build on this with a different container image, or any other Ansible configuration you might want to try.
 

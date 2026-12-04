@@ -1,56 +1,30 @@
 {
-	"name": "eleventy-base-blog",
-	"version": "9.0.0",
-	"description": "A starter repository for a blog web site using the Eleventy site generator.",
+	"name": "jrb.nz",
+	"private": true,
+	"version": "3.1.0",
+	"description": "Personal website of Jérémi Robitaille, built with Eleventy.",
 	"type": "module",
 	"scripts": {
 		"build": "eleventy",
-		"build-nocolor": "cross-env NODE_DISABLE_COLORS=1 eleventy",
-		"build-ghpages": "eleventy --pathprefix=/eleventy-base-blog/",
 		"start": "eleventy --serve --quiet",
-		"start-ghpages": "eleventy --pathprefix=/eleventy-base-blog/ --serve --quiet",
-		"debug": "cross-env DEBUG=Eleventy* eleventy",
-		"debugstart": "cross-env DEBUG=Eleventy* eleventy --serve --quiet",
-		"benchmark": "cross-env DEBUG=Eleventy:Benchmark* eleventy"
+		"debug": "DEBUG=Eleventy* eleventy",
+		"benchmark": "DEBUG=Eleventy:Benchmark* eleventy"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git://github.com/11ty/eleventy-base-blog.git"
-	},
-	"author": {
-		"name": "Zach Leatherman",
-		"email": "zachleatherman@gmail.com",
-		"url": "https://zachleat.com/"
+		"url": "https://github.com/jr-b/jrb.nz.v3"
 	},
 	"license": "MIT",
 	"engines": {
 		"node": ">=18"
 	},
-	"funding": {
-		"type": "opencollective",
-		"url": "https://opencollective.com/11ty"
-	},
-	"bugs": {
-		"url": "https://github.com/11ty/eleventy-base-blog/issues"
-	},
-	"homepage": "https://github.com/11ty/eleventy-base-blog#readme",
 	"devDependencies": {
 		"@11ty/eleventy": "^3.1.6",
 		"@11ty/eleventy-img": "^6.0.4",
 		"@11ty/eleventy-navigation": "^1.0.4",
 		"@11ty/eleventy-plugin-rss": "^2.0.4",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-		"cross-env": "^7.0.3",
-		"luxon": "^3.6.1",
 		"markdown-it-footnote": "^4.0.0",
-		"markdown-it-github-alerts": "^1.0.1",
-		"markdown-it-obsidian-callouts": "^0.3.3",
-		"prismjs": "^1.30.0",
-		"zod": "^3.25.67",
-		"zod-validation-error": "^3.5.2"
-	},
-	"dependencies": {
-		"@kevingimbel/eleventy-plugin-mermaid": "^3.0.1",
-		"@zachleat/heading-anchors": "^1.0.5"
+		"markdown-it-github-alerts": "^1.0.1"
 	}
 }

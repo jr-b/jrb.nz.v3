@@ -1,0 +1,77 @@
+/* Syntax colours for Prism tokens (eleventy-plugin-syntaxhighlight).
+   Block background and layout are in index.css. Every token colour meets
+   4.5:1 on --surface in both themes. */
+:root {
+	--code-comment: #5f6478;
+	--code-punct: #4a4e5e;
+	--code-keyword: #a0217a;
+	--code-string: #1a6e31;
+	--code-function: #0b5cc2;
+	--code-number: #9a4a00;
+	--code-variable: #7442c8;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--code-comment: #8b96a3;
+		--code-punct: #b4bcc6;
+		--code-keyword: #ff8fc8;
+		--code-string: #8bd59a;
+		--code-function: #79c0ff;
+		--code-number: #f0b070;
+		--code-variable: #c8a6ff;
+	}
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: var(--code-comment);
+	font-style: italic;
+}
+.token.punctuation,
+.token.operator {
+	color: var(--code-punct);
+}
+.token.keyword,
+.token.atrule,
+.token.tag,
+.token.important,
+.token.selector {
+	color: var(--code-keyword);
+}
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.url {
+	color: var(--code-string);
+}
+.token.function,
+.token.class-name,
+.token.builtin,
+.token.attr-name,
+.token.key,
+.token.property {
+	color: var(--code-function);
+}
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol {
+	color: var(--code-number);
+}
+.token.variable,
+.token.parameter,
+.token.entity {
+	color: var(--code-variable);
+}
+
+/* ```diff blocks */
+.token.inserted {
+	color: var(--code-string);
+}
+.token.deleted {
+	color: var(--code-keyword);
+}
